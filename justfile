@@ -83,6 +83,14 @@ profile-abs sizes="1000,5000" rounds="3" tag="profile-abs":
 profile-smoke:
     .venv/bin/python scripts/profile_parse.py --sizes 100 --rounds 1 --tag profile-smoke --import-timeout 120 --with-orjson --no-cprofile
 
+# Airflow-only dependency wiring microbench (EmptyOperator, optional identity patch compare)
+wiring-micro sizes="500,1000,2500,5000,10000" rounds="3" tag="wire-micro":
+    .venv/bin/python scripts/bench_dependency_wiring.py --sizes "{{sizes}}" --rounds "{{rounds}}" --tag "{{tag}}" --compare-patch
+
+# Full DagBag warm dbt_ls_cache before/after the Airflow wiring patch (n>=3, no cProfile)
+wiring-full sizes="1000,5000" rounds="3" tag="wire-full":
+    .venv/bin/python scripts/bench_wiring_full_parse.py --sizes "{{sizes}}" --rounds "{{rounds}}" --tag "{{tag}}" --import-timeout 600
+
 # #2960 dbt ls cache key repro against an installed Cosmos venv (default: .venv = 1.16.0)
 repro-2960 venv=".venv" label="cosmos-1.16.0":
     REPRO_PY={{justfile_directory()}}/{{venv}}/bin/python .venv/bin/python repro/repro_2960.py --label {{label}}

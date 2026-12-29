@@ -1,0 +1,53 @@
+[patch] patched=False
+  [before] patched=False n=1000 r0 cold: parse=30.179s wire=0.385122 tasks=2000 edges=3130 cache=miss sha=2919d759c396/231f0ddf902a
+  [before] patched=False n=1000 r0 warm: parse=3.892s wire=0.384128 tasks=2000 edges=3130 cache=hit sha=2919d759c396/231f0ddf902a
+  [before] patched=False n=1000 r1 cold: parse=29.725s wire=0.366216 tasks=2000 edges=3130 cache=miss sha=2919d759c396/231f0ddf902a
+  [before] patched=False n=1000 r1 warm: parse=3.826s wire=0.379224 tasks=2000 edges=3130 cache=hit sha=2919d759c396/231f0ddf902a
+  [before] patched=False n=1000 r2 cold: parse=30.249s wire=0.360191 tasks=2000 edges=3130 cache=miss sha=2919d759c396/231f0ddf902a
+  [before] patched=False n=1000 r2 warm: parse=3.872s wire=0.349667 tasks=2000 edges=3130 cache=hit sha=2919d759c396/231f0ddf902a
+  [before] patched=False n=5000 r0 cold: parse=146.004s wire=11.229193 tasks=10000 edges=15628 cache=miss sha=47d39fbf2b4a/08de0fb57c1c
+  [before] patched=False n=5000 r0 warm: parse=33.656s wire=11.637757 tasks=10000 edges=15628 cache=hit sha=47d39fbf2b4a/08de0fb57c1c
+  [before] patched=False n=5000 r1 cold: parse=143.904s wire=12.031738 tasks=10000 edges=15628 cache=miss sha=47d39fbf2b4a/08de0fb57c1c
+  [before] patched=False n=5000 r1 warm: parse=34.726s wire=11.605332 tasks=10000 edges=15628 cache=hit sha=47d39fbf2b4a/08de0fb57c1c
+  [before] patched=False n=5000 r2 cold: parse=155.349s wire=11.359152 tasks=10000 edges=15628 cache=miss sha=47d39fbf2b4a/08de0fb57c1c
+  [before] patched=False n=5000 r2 warm: parse=33.411s wire=11.863359 tasks=10000 edges=15628 cache=hit sha=47d39fbf2b4a/08de0fb57c1c
+[patch] patched=True
+  [after] patched=True n=1000 r0 cold: parse=34.138s wire=0.093735 tasks=2000 edges=3130 cache=miss sha=2919d759c396/231f0ddf902a
+  [after] patched=True n=1000 r0 warm: parse=3.633s wire=0.058131 tasks=2000 edges=3130 cache=hit sha=2919d759c396/231f0ddf902a
+  [after] patched=True n=1000 r1 cold: parse=35.338s wire=0.052013 tasks=2000 edges=3130 cache=miss sha=2919d759c396/231f0ddf902a
+  [after] patched=True n=1000 r1 warm: parse=3.563s wire=0.061167 tasks=2000 edges=3130 cache=hit sha=2919d759c396/231f0ddf902a
+  [after] patched=True n=1000 r2 cold: parse=34.954s wire=0.052993 tasks=2000 edges=3130 cache=miss sha=2919d759c396/231f0ddf902a
+  [after] patched=True n=1000 r2 warm: parse=3.595s wire=0.056484 tasks=2000 edges=3130 cache=hit sha=2919d759c396/231f0ddf902a
+  [after] patched=True n=5000 r0 cold: parse=145.232s wire=0.279255 tasks=10000 edges=15628 cache=miss sha=47d39fbf2b4a/08de0fb57c1c
+  [after] patched=True n=5000 r0 warm: parse=20.594s wire=0.302916 tasks=10000 edges=15628 cache=hit sha=47d39fbf2b4a/08de0fb57c1c
+  [after] patched=True n=5000 r1 cold: parse=141.789s wire=0.305328 tasks=10000 edges=15628 cache=miss sha=47d39fbf2b4a/08de0fb57c1c
+  [after] patched=True n=5000 r1 warm: parse=19.165s wire=0.279347 tasks=10000 edges=15628 cache=hit sha=47d39fbf2b4a/08de0fb57c1c
+  [after] patched=True n=5000 r2 cold: parse=138.315s wire=0.288385 tasks=10000 edges=15628 cache=miss sha=47d39fbf2b4a/08de0fb57c1c
+  [after] patched=True n=5000 r2 warm: parse=20.277s wire=0.282339 tasks=10000 edges=15628 cache=hit sha=47d39fbf2b4a/08de0fb57c1c
+# Full DagBag before/after Airflow wiring patch (`wire-full`)
+
+Warm `dbt_ls_cache` only, `--no-cprofile`, synthetic dbt-duckdb, one machine. Patch: `patches/airflow-sdk-set-relatives-identity-dag.patch`.
+
+- Python 3.12.3, Airflow 3.3.2, Cosmos 1.16.0
+- platform: `Linux-6.12.120+-x86_64-with-glibc2.39`
+
+## Warm parse medians
+
+| models | patched | parse s | dependency_wiring s | task_construction s | tasks | edges | cache | rounds |
+|---:|---|---:|---:|---:|---:|---:|---|---:|
+| 1000 | false | 3.872 | 0.379 | 3.073 | 2000 | 3130 | hit | 3 |
+| 1000 | true | 3.595 | 0.058 | 3.125 | 2000 | 3130 | hit | 3 |
+| 5000 | false | 33.656 | 11.638 | 18.949 | 10000 | 15628 | hit | 3 |
+| 5000 | true | 20.277 | 0.282 | 17.171 | 10000 | 15628 | hit | 3 |
+
+## DAG identity (warm, first round fingerprints)
+
+| models | same tasks_sha | same edges_sha | before sha | after sha |
+|---:|---|---|---|---|
+| 1000 | True | True | 2919d759c396/231f0ddf902a | 2919d759c396/231f0ddf902a |
+| 5000 | True | True | 47d39fbf2b4a/08de0fb57c1c | 47d39fbf2b4a/08de0fb57c1c |
+
+Generated at 2026-12-29T20:52:59.430104+00:00.
+
+
+[done] left patched=True; restore: cp /agent/repos/cosmos-parse-cache-bench/.venv/lib/python3.12/site-packages/airflow/sdk/definitions/_internal/node.py.bak-unpatched /agent/repos/cosmos-parse-cache-bench/.venv/lib/python3.12/site-packages/airflow/sdk/definitions/_internal/node.py

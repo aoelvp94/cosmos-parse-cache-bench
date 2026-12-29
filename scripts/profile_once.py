@@ -361,6 +361,12 @@ def main() -> None:
     skipped = not ls_cache_on
     dags = list(bag.dags.values())
     task_ids = sorted(f"{t.task_id}:{type(t).__name__}" for d in dags for t in d.tasks)
+    edge_pairs = sorted(
+        f"{u}->{t.task_id}"
+        for d in dags
+        for t in d.tasks
+        for u in sorted(getattr(t, "upstream_task_ids", ()) or ())
+    )
 
     phases = timer.as_dict()
     # Cosmos logs converter-level parse vs build totals; recover them from the collector.
@@ -406,6 +412,8 @@ def main() -> None:
         "dags": len(dags),
         "tasks": sum(len(d.tasks) for d in dags),
         "tasks_sha": hashlib.sha256("\n".join(task_ids).encode()).hexdigest()[:12],
+        "edges": len(edge_pairs),
+        "edges_sha": hashlib.sha256("\n".join(edge_pairs).encode()).hexdigest()[:12],
         "import_errors": {k: v[-400:] for k, v in bag.import_errors.items()},
         "dbt_calls": len(calls),
         "dbt_ls_calls": sum(1 for c in calls if " ls " in f" {c.split(' ', 1)[1]} "),

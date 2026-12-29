@@ -1,0 +1,120 @@
+  n=500 chain patched=False r0: wire=0.0232s edges=499 hash_ms=0.022
+  n=500 chain patched=False r1: wire=0.0237s edges=499 hash_ms=0.022
+  n=500 chain patched=False r2: wire=0.0233s edges=499 hash_ms=0.022
+  n=500 fan patched=False r0: wire=0.0213s edges=450 hash_ms=0.022
+  n=500 fan patched=False r1: wire=0.0226s edges=450 hash_ms=0.025
+  n=500 fan patched=False r2: wire=0.0216s edges=450 hash_ms=0.022
+  n=1000 chain patched=False r0: wire=0.0788s edges=999 hash_ms=0.037
+  n=1000 chain patched=False r1: wire=0.0783s edges=999 hash_ms=0.041
+  n=1000 chain patched=False r2: wire=0.0786s edges=999 hash_ms=0.038
+  n=1000 fan patched=False r0: wire=0.0662s edges=900 hash_ms=0.033
+  n=1000 fan patched=False r1: wire=0.0652s edges=900 hash_ms=0.034
+  n=1000 fan patched=False r2: wire=0.0653s edges=900 hash_ms=0.031
+  n=2500 chain patched=False r0: wire=0.3909s edges=2499 hash_ms=0.081
+  n=2500 chain patched=False r1: wire=0.4011s edges=2499 hash_ms=0.091
+  n=2500 chain patched=False r2: wire=0.4403s edges=2499 hash_ms=0.087
+  n=2500 fan patched=False r0: wire=0.4031s edges=2250 hash_ms=0.088
+  n=2500 fan patched=False r1: wire=0.4130s edges=2250 hash_ms=0.095
+  n=2500 fan patched=False r2: wire=0.3963s edges=2250 hash_ms=0.087
+  n=5000 chain patched=False r0: wire=1.6176s edges=4999 hash_ms=0.172
+  n=5000 chain patched=False r1: wire=1.7804s edges=4999 hash_ms=0.173
+  n=5000 chain patched=False r2: wire=1.5913s edges=4999 hash_ms=0.160
+  n=5000 fan patched=False r0: wire=1.4186s edges=4500 hash_ms=0.168
+  n=5000 fan patched=False r1: wire=1.6603s edges=4500 hash_ms=0.172
+  n=5000 fan patched=False r2: wire=1.4087s edges=4500 hash_ms=0.186
+  n=10000 chain patched=False r0: wire=6.9534s edges=9999 hash_ms=0.350
+  n=10000 chain patched=False r1: wire=6.8138s edges=9999 hash_ms=0.366
+  n=10000 chain patched=False r2: wire=6.9834s edges=9999 hash_ms=0.355
+  n=10000 fan patched=False r0: wire=6.8415s edges=9000 hash_ms=0.366
+  n=10000 fan patched=False r1: wire=6.6454s edges=9000 hash_ms=0.381
+  n=10000 fan patched=False r2: wire=6.2695s edges=9000 hash_ms=0.313
+[patch] /agent/repos/cosmos-parse-cache-bench/.venv/lib/python3.12/site-packages/airflow/sdk/definitions/_internal/node.py::DAGNode._set_relatives (identity instead of set[DAG])
+  n=500 chain patched=True r0: wire=0.0033s edges=499 hash_ms=0.022
+  n=500 chain patched=True r1: wire=0.0030s edges=499 hash_ms=0.022
+  n=500 chain patched=True r2: wire=0.0031s edges=499 hash_ms=0.022
+  n=500 fan patched=True r0: wire=0.0027s edges=450 hash_ms=0.022
+  n=500 fan patched=True r1: wire=0.0023s edges=450 hash_ms=0.020
+  n=500 fan patched=True r2: wire=0.0029s edges=450 hash_ms=0.021
+  n=1000 chain patched=True r0: wire=0.0067s edges=999 hash_ms=0.038
+  n=1000 chain patched=True r1: wire=0.0064s edges=999 hash_ms=0.037
+  n=1000 chain patched=True r2: wire=0.0064s edges=999 hash_ms=0.040
+  n=1000 fan patched=True r0: wire=0.0056s edges=900 hash_ms=0.037
+  n=1000 fan patched=True r1: wire=0.0061s edges=900 hash_ms=0.037
+  n=1000 fan patched=True r2: wire=0.0059s edges=900 hash_ms=0.037
+  n=2500 chain patched=True r0: wire=0.0105s edges=2499 hash_ms=0.061
+  n=2500 chain patched=True r1: wire=0.0160s edges=2499 hash_ms=0.080
+  n=2500 chain patched=True r2: wire=0.0165s edges=2499 hash_ms=0.074
+  n=2500 fan patched=True r0: wire=0.0156s edges=2250 hash_ms=0.085
+  n=2500 fan patched=True r1: wire=0.0327s edges=2250 hash_ms=0.097
+  n=2500 fan patched=True r2: wire=0.0150s edges=2250 hash_ms=0.077
+  n=5000 chain patched=True r0: wire=0.0255s edges=4999 hash_ms=0.137
+  n=5000 chain patched=True r1: wire=0.0375s edges=4999 hash_ms=0.148
+  n=5000 chain patched=True r2: wire=0.0269s edges=4999 hash_ms=0.175
+  n=5000 fan patched=True r0: wire=0.0337s edges=4500 hash_ms=0.165
+  n=5000 fan patched=True r1: wire=0.0338s edges=4500 hash_ms=0.185
+  n=5000 fan patched=True r2: wire=0.0344s edges=4500 hash_ms=0.185
+  n=10000 chain patched=True r0: wire=0.0800s edges=9999 hash_ms=0.356
+  n=10000 chain patched=True r1: wire=0.0655s edges=9999 hash_ms=0.352
+  n=10000 chain patched=True r2: wire=0.0549s edges=9999 hash_ms=0.364
+  n=10000 fan patched=True r0: wire=0.0698s edges=9000 hash_ms=0.356
+  n=10000 fan patched=True r1: wire=0.0614s edges=9000 hash_ms=0.280
+  n=10000 fan patched=True r2: wire=0.0703s edges=9000 hash_ms=0.373
+# Dependency-wiring micro-benchmark (`wire-micro`)
+
+Isolated Airflow-only benchmark (EmptyOperator, no dbt/Cosmos). One machine; medians over the listed rounds.
+
+## Versions
+
+- Python 3.12.3
+- Airflow 3.3.2
+- Cosmos 1.16.0 (not used by this microbench)
+- platform: `Linux-6.12.120+-x86_64-with-glibc2.39`
+
+## Results
+
+| n tasks | mode | patched | wire s (median) | min | max | edges | hash_once ms | est 2·E·hash s | rounds |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 500 | chain | false | 0.0233 | 0.0232 | 0.0237 | 499 | 0.022 | 0.0220 | 3 |
+| 500 | chain | true | 0.0031 | 0.0030 | 0.0033 | 499 | 0.022 | 0.0215 | 3 |
+| 500 | fan | false | 0.0216 | 0.0213 | 0.0226 | 450 | 0.022 | 0.0201 | 3 |
+| 500 | fan | true | 0.0027 | 0.0023 | 0.0029 | 450 | 0.021 | 0.0188 | 3 |
+| 1000 | chain | false | 0.0786 | 0.0783 | 0.0788 | 999 | 0.038 | 0.0763 | 3 |
+| 1000 | chain | true | 0.0064 | 0.0064 | 0.0067 | 999 | 0.038 | 0.0764 | 3 |
+| 1000 | fan | false | 0.0653 | 0.0652 | 0.0662 | 900 | 0.033 | 0.0594 | 3 |
+| 1000 | fan | true | 0.0059 | 0.0056 | 0.0061 | 900 | 0.037 | 0.0669 | 3 |
+| 2500 | chain | false | 0.4011 | 0.3909 | 0.4403 | 2499 | 0.087 | 0.4360 | 3 |
+| 2500 | chain | true | 0.0160 | 0.0105 | 0.0165 | 2499 | 0.074 | 0.3681 | 3 |
+| 2500 | fan | false | 0.4031 | 0.3963 | 0.4130 | 2250 | 0.088 | 0.3980 | 3 |
+| 2500 | fan | true | 0.0156 | 0.0150 | 0.0327 | 2250 | 0.085 | 0.3832 | 3 |
+| 5000 | chain | false | 1.6176 | 1.5913 | 1.7804 | 4999 | 0.172 | 1.7150 | 3 |
+| 5000 | chain | true | 0.0269 | 0.0255 | 0.0375 | 4999 | 0.148 | 1.4759 | 3 |
+| 5000 | fan | false | 1.4186 | 1.4087 | 1.6603 | 4500 | 0.172 | 1.5509 | 3 |
+| 5000 | fan | true | 0.0338 | 0.0337 | 0.0344 | 4500 | 0.185 | 1.6638 | 3 |
+| 10000 | chain | false | 6.9534 | 6.8138 | 6.9834 | 9999 | 0.355 | 7.0951 | 3 |
+| 10000 | chain | true | 0.0655 | 0.0549 | 0.0800 | 9999 | 0.356 | 7.1189 | 3 |
+| 10000 | fan | false | 6.6454 | 6.2695 | 6.8415 | 9000 | 0.366 | 6.5854 | 3 |
+| 10000 | fan | true | 0.0698 | 0.0614 | 0.0703 | 9000 | 0.356 | 6.4040 | 3 |
+
+## Fingerprint equality (unpatched vs patched)
+
+| n | mode | same task_ids_sha | same edges_sha | unpatched tasks/edges | patched tasks/edges |
+|---:|---|---|---|---|---|
+| 500 | chain | True | True | 500/499 | 500/499 |
+| 500 | fan | True | True | 500/450 | 500/450 |
+| 1000 | chain | True | True | 1000/999 | 1000/999 |
+| 1000 | fan | True | True | 1000/900 | 1000/900 |
+| 2500 | chain | True | True | 2500/2499 | 2500/2499 |
+| 2500 | fan | True | True | 2500/2250 | 2500/2250 |
+| 5000 | chain | True | True | 5000/4999 | 5000/4999 |
+| 5000 | fan | True | True | 5000/4500 | 5000/4500 |
+| 10000 | chain | True | True | 10000/9999 | 10000/9999 |
+| 10000 | fan | True | True | 10000/9000 | 10000/9000 |
+
+## Root cause (measured)
+
+Each `a >> b` calls `DAGNode._set_relatives`, which builds `set[DAG]` from the endpoints' `.dag`. `DAG.__hash__` (Airflow SDK) includes `task_ids`, and `task_ids` materializes `list(self.task_dict)` — **O(N) per hash**. With E edges that is **O(E·N)**. `getattr` for the list branch also reads `task_ids` twice per hash.
+
+Fix under test: resolve the single shared DAG by **object identity** (`is`) instead of hashing DAGs into a set. Same edges; no change to `upstream_task_ids` / `downstream_task_ids` semantics.
+
+Generated at 2026-12-29T20:22:56.973357+00:00.
+

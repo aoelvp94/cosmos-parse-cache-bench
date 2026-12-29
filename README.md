@@ -24,7 +24,9 @@ pushed anywhere by default.
 | `scripts/gen_project.py` | Deterministic synthetic dbt project (staging / intermediate / marts, sources, unique + not_null tests). |
 | `scripts/bench.py`, `scripts/parse_once.py`, `scripts/dbt_shim.sh` | Fresh-process `DagBag` harness: parse time, task count, `dbt ls` call counting, cache hit/miss, RSS. |
 | `scripts/profile_parse.py`, `scripts/profile_once.py` | Phase timers + cProfile for warm `dbt_ls_cache` / `dbt_manifest` (JSON vs rendering split). |
-| `drafts/868-1472-benchmark-proposal.md` | Draft note for Cosmos #868 / #1472 (not posted upstream). |
+| `scripts/bench_dependency_wiring.py`, `scripts/bench_wiring_full_parse.py` | Isolated Airflow `>>` microbench + full DagBag before/after wiring patch. |
+| `patches/airflow-sdk-set-relatives-identity-dag.patch` | Airflow Task SDK fix: identity check instead of `set[DAG]` in `_set_relatives`. |
+| `drafts/868-1472-benchmark-proposal.md`, `drafts/dependency-wiring-issue.md` | Draft upstream notes (not posted). |
 | `dags/cosmos_bench_dag.py` | The single `DbtDag` under test (load mode and project come from env vars). |
 | `dags/target_switch_dag.py` | Minimal `DbtDag` whose `ProfileConfig.target_name` comes from the Airflow Variable `target_switch_dbt_target`. |
 | `projects/target_switch/` | Two-model dbt project (`always_on`, plus `prod_only` enabled only when `target.name == 'prod'`). |
@@ -129,6 +131,21 @@ faster JSON parser’s upside is about that large — a few percent of warm pars
 cProfile attributes the rest to `build_airflow_graph` (operator init /
 `apply_defaults`) and `create_airflow_task_dependencies` (Airflow
 `set_downstream`, `DAG.__hash__`, `task_ids`).
+
+### Dependency-wiring hotspot (Airflow Task SDK)
+
+`DAGNode._set_relatives` puts DAGs in a `set`, and `DAG.__hash__` includes
+`task_ids` → **O(E·N)** wiring. Local patch + benches:
+
+```bash
+just wiring-micro          # EmptyOperator chain/fan, before/after
+just wiring-full           # warm dbt_ls_cache DagBag at 1000 & 5000
+```
+
+On this VM (n=3): chain of 10000 EmptyOperators 6.95 s → 0.07 s; Cosmos warm
+parse at 5000 models `dependency_wiring` 11.64 s → 0.28 s; total warm parse
+33.66 s → 20.28 s. Task/edge SHAs unchanged. Draft Airflow issue:
+`drafts/dependency-wiring-issue.md`.
 
 Phases timed inside Cosmos (see `scripts/profile_once.py`):
 

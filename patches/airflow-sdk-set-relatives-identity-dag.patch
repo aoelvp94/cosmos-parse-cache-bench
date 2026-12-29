@@ -1,0 +1,31 @@
+--- a/airflow/sdk/definitions/_internal/node.py	2026-12-29 20:23:15.588587587 +0000
++++ b/airflow/sdk/definitions/_internal/node.py	2026-12-29 20:23:15.588587587 +0000
+@@ -110,13 +110,21 @@
+ 
+         # relationships can only be set if the tasks share a single Dag. Tasks
+         # without a Dag are assigned to that Dag.
+-        dags: set[DAG] = {task.dag for task in [*self.roots, *task_list] if task.has_dag() and task.dag}
+-
+-        if len(dags) > 1:
+-            raise RuntimeError(f"Tried to set relationships between tasks in more than one Dag: {dags}")
+-        if len(dags) == 1:
+-            dag = dags.pop()
+-        else:
++        #
++        # IMPORTANT: do not collect DAGs into a `set`. DAG.__hash__ includes
++        # `task_ids`, which materializes list(self.task_dict) — O(N) in the number
++        # of tasks — so hashing on every `a >> b` makes wiring O(E·N). Compare by
++        # object identity instead; a task can only belong to one DAG instance.
++        dag = None
++        for task in [*self.roots, *task_list]:
++            if task.has_dag() and task.dag:
++                if dag is None:
++                    dag = task.dag
++                elif task.dag is not dag:
++                    raise RuntimeError(
++                        f"Tried to set relationships between tasks in more than one Dag: {[dag, task.dag]}"
++                    )
++        if dag is None:
+             raise ValueError(
+                 "Tried to create relationships between tasks that don't have Dags yet. "
+                 f"Set the Dag for at least one task and try again: {[self, *task_list]}"

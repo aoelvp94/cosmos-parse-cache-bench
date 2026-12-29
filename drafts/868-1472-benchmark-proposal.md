@@ -78,6 +78,16 @@ operator `__init__` / `apply_defaults`, then
 `create_airflow_task_dependencies` → Airflow `set_downstream` /
 `DAG.__hash__` / `task_ids`. A Rust/orjson JSON parser cannot move that needle.
 
+### Follow-up: dependency wiring is an Airflow O(E·N) bug
+
+Isolated further in `drafts/dependency-wiring-issue.md`. Root cause: Task SDK
+`DAGNode._set_relatives` builds `set[DAG]`, and `DAG.__hash__` includes
+`task_ids` (`list(task_dict)`). Local identity-check patch:
+`patches/airflow-sdk-set-relatives-identity-dag.patch`. On this VM, warm
+`dbt_ls_cache` at 5000 models: `dependency_wiring` 11.64 s → 0.28 s; total
+warm parse 33.66 s → 20.28 s; identical `tasks_sha` / `edges_sha`. Fix belongs
+in **Apache Airflow**, not Cosmos.
+
 ---
 
 ## How it could plug into Cosmos CI

@@ -28,7 +28,10 @@ pushed anywhere by default.
 | `projects/target_switch/` | Two-model dbt project (`always_on`, plus `prod_only` enabled only when `target.name == 'prod'`). |
 | `repro/repro_2960.py`, `repro/repro_2739.py` | Issue reproductions, compared across Cosmos builds. |
 | `repro/repro_target_switch.py` | End-to-end DagBag repro of a `dev` → `prod` target switch on Cosmos main vs the local fix. |
+| `repro/repro_2960_cosmos_version.py` | #2960 follow-up: cache written by one Cosmos build reused after only `__version__` changes. |
 | `patches/2960-profile-target-in-dbt-ls-cache-key.patch` | Local follow-up on top of PR #3179: put `--profile` / `--target` in the cache key. |
+| `patches/2960-cosmos-version-in-dbt-ls-cache-key.patch` | Candidate: fold `cosmos.__version__` into `dbt_ls_cache_key_args`. |
+| `drafts/2960-cosmos-version-question.md` | Draft upstream comment asking maintainers about version vs schema constant. |
 | `astro/` | Astro CLI (Runtime 3.3-12) project for the same DAGs. Generated dbt projects are gitignored. |
 | `results/` | Raw JSONL, median tables, repro transcripts, and command logs from the runs below. |
 | `justfile` | Setup, bench, repro, and Astro entry points. |
@@ -90,6 +93,8 @@ just repro-2739 .venv cosmos-1.16.0
 just repro-2739 .venv-pr3136 cosmos-pr3136
 just setup-fix                    # .venv-fix with the profile/target fix (fork branch, 41ad52b3)
 just repro-target-switch          # DagBag e2e: dev→prod on main vs the fix; writes results/repro-target-switch.md
+just setup-repro-2960-version     # main + version-bumped main + candidate version-in-key patch
+just repro-2960-cosmos-version    # writes results/repro-2960-cosmos-version.md
 ```
 
 ## Astro CLI path (optional)
@@ -271,6 +276,45 @@ On main the key args are just `--no-partial-parse` for both targets, so the
 prod parse is a stale cache hit and `prod_only` never appears. On the fix the
 key also includes `--profile bench --target <name>`, the hash changes with
 the target, prod misses, and `prod_only_run` is rendered.
+
+## #2960 follow-up — Cosmos version still missing from the cache key
+
+PR [#3179](https://github.com/astronomer/astronomer-cosmos/pull/3179) closed
+#2960 for the `--output-keys` case. On current Cosmos `main` the key still
+does **not** include `cosmos.__version__`. An upgrade that leaves the hashed
+flags and the dbt project unchanged therefore keeps serving the previous
+`dbt ls` stdout (cache hit, no new `dbt ls`).
+
+The cache stores compressed stdout and Cosmos re-runs `parse_dbt_ls_output`
+on a hit, so a pure remapping of *existing* JSON fields still picks up new
+Python code. The remaining question for maintainers is whether upgrades
+should force a one-time `dbt ls` anyway (or only when a dedicated cache-format
+constant / parser-source hash changes). Draft comment:
+`drafts/2960-cosmos-version-question.md`.
+
+```bash
+just setup
+just repro-2960-cosmos-version    # builds the three venvs if missing
+cat results/repro-2960-cosmos-version.md
+```
+
+`just setup-repro-2960-version` installs Cosmos `main` at `8ad39ef2`, copies it
+to `.venv-main-verbump` (only `__version__` rewritten to `1.16.0+repro`), and
+to `.venv-main-verkey` (applies
+`patches/2960-cosmos-version-in-dbt-ls-cache-key.patch`). The repro shares one
+Airflow metadata DB across those interpreters.
+
+| scenario | what changes | unpatched main | + version-in-key patch |
+|---|---|---|---|
+| A | warm parse, same install | hit | hit |
+| B | cache written by main, read after `__version__` bump only | **hit** (same hashed args) | n/a |
+| C | same as B, reader drops `stg_` models in `parse_dbt_ls_output` | hit, fewer tasks (re-parse runs) | n/a |
+| D | write at `1.16.0`, read at `1.16.0+repro` | n/a | miss (key changes); same version still hits |
+
+Tradeoff: keying on `__version__` forces one `dbt ls` per DAG on every Cosmos
+upgrade, including unrelated patches. Alternatives (schema constant, or a
+hash of `parse_dbt_ls_output` like `YamlSelectors.impl_version`) are noted in
+the results file and the draft comment.
 
 ## #2739 — profile contents logging with profile caching on or off
 

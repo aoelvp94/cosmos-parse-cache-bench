@@ -90,6 +90,52 @@ repro-target-switch:
     fi
     .venv-main/bin/python repro/repro_target_switch.py --main-py .venv-main/bin/python --fix-py .venv-fix/bin/python
 
+# Current Cosmos main tip used by the #2960 version follow-up (override if needed)
+cosmos_main_sha := "8ad39ef2fdc62edb9a0f0353ee30ae21453895be"
+
+# Venvs for the Cosmos-version cache-key repro: main, main with __version__ bumped, main + candidate patch
+setup-repro-2960-version:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [ ! -x .venv-main/bin/python ]; then
+      just setup-ref main astronomer/astronomer-cosmos {{cosmos_main_sha}}
+    else
+      # Reinstall Cosmos at the pinned tip without recreating the whole Airflow venv.
+      uv pip install -q --python .venv-main/bin/python --force-reinstall --no-deps \
+        "astronomer-cosmos @ git+https://github.com/astronomer/astronomer-cosmos@{{cosmos_main_sha}}"
+    fi
+    rm -rf .venv-main-verbump .venv-main-verkey
+    cp -a .venv-main .venv-main-verbump
+    cp -a .venv-main .venv-main-verkey
+    # Simulate an upgrade that does not change hashed dbt ls flags: bump only __version__.
+    python3 - <<'PY'
+    from pathlib import Path
+    import re
+    init = Path(".venv-main-verbump/lib/python3.12/site-packages/cosmos/__init__.py")
+    text = init.read_text()
+    text2, n = re.subn(r'^__version__ = "[^"]+"', '__version__ = "1.16.0+repro"', text, count=1, flags=re.M)
+    assert n == 1, n
+    init.write_text(text2)
+    print("verbump", next(ln for ln in text2.splitlines() if ln.startswith("__version__")))
+    PY
+    patch -p1 -d .venv-main-verkey/lib/python3.12/site-packages < patches/2960-cosmos-version-in-dbt-ls-cache-key.patch
+    .venv-main/bin/python -c "import cosmos; print('main', cosmos.__version__)"
+    .venv-main-verbump/bin/python -c "import cosmos; print('verbump', cosmos.__version__)"
+    .venv-main-verkey/bin/python -c "import cosmos; from cosmos.dbt.graph import DbtGraph; from cosmos.config import ProjectConfig; g=DbtGraph(project=ProjectConfig()); print('verkey', cosmos.__version__, [a for a in g.dbt_ls_cache_key_args if str(a).startswith('cosmos==')])"
+
+# #2960 follow-up: Cosmos version missing from the dbt ls cache key
+repro-2960-cosmos-version:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [ ! -x .venv-main-verbump/bin/python ] || [ ! -x .venv-main-verkey/bin/python ]; then
+      just setup-repro-2960-version
+    fi
+    COSMOS_MAIN_SHA={{cosmos_main_sha}} .venv-main/bin/python repro/repro_2960_cosmos_version.py \
+      --main-py .venv-main/bin/python \
+      --verbump-py .venv-main-verbump/bin/python \
+      --patched-py .venv-main-verkey/bin/python \
+      --main-sha {{cosmos_main_sha}}
+
 # All repros on 1.16.0, main and the two open PRs (needs `just setup-prs`)
 repro-all:
     just repro-2960 .venv cosmos-1.16.0
@@ -115,4 +161,4 @@ astro-projects sizes="1000":
     done
 
 clean:
-    rm -rf work .airflow_home_repro
+    rm -rf work .airflow_home_repro .airflow_home_repro_2960_version

@@ -1,0 +1,7 @@
+verbump __version__ = "1.16.0+repro"
+patching file cosmos/dbt/graph.py
+Hunk #2 succeeded at 640 with fuzz 2.
+main 1.16.0
+verbump 1.16.0+repro
+2026-12-29T18:42:08.015129Z [warning  ] section/key [openlineage/namespace] not found in config [airflow.sdk._shared.configuration.parser] loc=parser.py:1455
+verkey 1.16.0 ['cosmos==1.16.0']

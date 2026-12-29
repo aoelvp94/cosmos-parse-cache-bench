@@ -1,0 +1,120 @@
+         1239105 function calls (1197851 primitive calls) in 2.299 seconds
+
+   Ordered by: cumulative time
+   List reduced from 2374 to 60 due to restriction <60>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    2.304    2.304 dagbag.py:185(__init__)
+        1    0.000    0.000    2.303    2.303 dagbag.py:442(collect_dags)
+        1    0.000    0.000    2.302    2.302 dagbag.py:273(process_file)
+        1    0.000    0.000    2.283    2.283 python_importer.py:120(import_file)
+        1    0.000    0.000    2.282    2.282 python_importer.py:198(_load_modules_from_file)
+    167/2    0.001    0.000    2.281    1.141 <frozen importlib._bootstrap_external>:989(exec_module)
+        1    0.000    0.000    2.281    2.281 python_importer.py:232(parse)
+    368/3    0.000    0.000    2.281    0.760 <frozen importlib._bootstrap>:480(_call_with_frames_removed)
+    236/2    0.016    0.000    2.281    1.140 {built-in method builtins.exec}
+        1    0.000    0.000    2.281    2.281 cosmos_bench_dag.py:1(<module>)
+        1    0.000    0.000    2.278    2.278 dag.py:19(__init__)
+        1    0.001    0.001    2.275    2.275 converter.py:324(__init__)
+    348/3    0.003    0.000    2.226    0.742 profile_once.py:51(_wrapped)
+        1    0.002    0.002    1.179    1.179 graph.py:1234(build_airflow_graph)
+      340    0.006    0.000    1.103    0.003 graph.py:675(generate_task_or_group)
+       36    0.001    0.000    1.020    0.028 __init__.py:1(<module>)
+        1    0.003    0.003    0.982    0.982 graph.py:817(load)
+        1    0.000    0.000    0.965    0.965 graph.py:1459(load_from_dbt_manifest)
+        1    0.000    0.000    0.928    0.928 profile_once.py:117(_load_manifest_from_file)
+  393/214    0.002    0.000    0.920    0.004 <frozen importlib._bootstrap>:1349(_find_and_load)
+      200    0.001    0.000    0.919    0.005 graph.py:603(generate_or_convert_task)
+      200    0.003    0.000    0.918    0.005 airflow.py:28(get_airflow_task)
+    183/7    0.001    0.000    0.916    0.131 <frozen importlib._bootstrap>:1304(_find_and_load_unlocked)
+    166/9    0.001    0.000    0.914    0.102 <frozen importlib._bootstrap>:911(_load_unlocked)
+  600/200    0.035    0.000    0.910    0.005 operator.py:513(apply_defaults)
+        2    0.000    0.000    0.907    0.453 path.py:55(wrapper)
+        1    0.000    0.000    0.901    0.901 lineage.py:340(get_hook_lineage_collector)
+        1    0.000    0.000    0.899    0.899 plugins_manager.py:137(get_hook_lineage_readers_plugins)
+        1    0.000    0.000    0.899    0.899 plugins_manager.py:69(_get_plugins)
+        1    0.000    0.000    0.899    0.899 plugins_manager.py:187(_load_entrypoint_plugins)
+     34/9    0.000    0.000    0.889    0.099 {built-in method builtins.__import__}
+        1    0.000    0.000    0.882    0.882 __init__.py:199(load)
+     77/2    0.000    0.000    0.882    0.441 {built-in method _functools.reduce}
+      2/1    0.000    0.000    0.882    0.882 __init__.py:15(__getattr__)
+        1    0.000    0.000    0.881    0.881 airflow3.py:1(<module>)
+        2    0.000    0.000    0.864    0.432 applications.py:1(<module>)
+        2    0.000    0.000    0.859    0.429 routing.py:1(<module>)
+   165/51    0.000    0.000    0.855    0.017 <frozen importlib._bootstrap>:1390(_handle_fromlist)
+        2    0.000    0.000    0.773    0.386 models.py:1(<module>)
+      200    0.032    0.000    0.772    0.004 local.py:1087(__init__)
+        1    0.000    0.000    0.739    0.739 params.py:1(<module>)
+  421/417    0.008    0.000    0.658    0.002 {built-in method builtins.__build_class__}
+       41    0.027    0.001    0.600    0.015 _model_construction.py:84(__new__)
+       44    0.004    0.000    0.580    0.013 _model_construction.py:600(complete_model_class)
+  1446/41    0.006    0.000    0.529    0.013 _generate_schema.py:717(generate_schema)
+  2237/41    0.022    0.000    0.528    0.013 _generate_schema.py:1017(_generate_schema_inner)
+   367/41    0.016    0.000    0.527    0.013 _generate_schema.py:756(_model_schema)
+  775/238    0.003    0.000    0.509    0.002 _generate_schema.py:1238(_generate_md_field_schema)
+  803/238    0.014    0.000    0.507    0.002 _generate_schema.py:1278(_common_field_schema)
+  803/238    0.006    0.000    0.497    0.002 _generate_schema.py:2210(_apply_annotations)
+  889/238    0.002    0.000    0.494    0.002 _schema_generation_shared.py:82(__call__)
+  803/238    0.002    0.000    0.492    0.002 _generate_schema.py:2227(inner_handler)
+ 1870/235    0.096    0.000    0.486    0.002 _generate_schema.py:1045(match_type)
+ 1066/205    0.015    0.000    0.477    0.002 _generate_schema.py:1167(_match_generic_type)
+  866/203    0.006    0.000    0.471    0.002 _generate_schema.py:1335(_union_schema)
+      100    0.001    0.000    0.442    0.004 local.py:1342(__init__)
+      100    0.005    0.000    0.440    0.004 base.py:496(__init__)
+      100    0.001    0.000    0.396    0.004 local.py:1318(__init__)
+      100    0.009    0.000    0.395    0.004 base.py:470(__init__)
+  633/616    0.010    0.000    0.264    0.000 inspect.py:2470(_signature_from_callable)
+
+
+
+
+=== tottime top 40 ===
+
+         1239105 function calls (1197851 primitive calls) in 2.299 seconds
+
+   Ordered by: internal time
+   List reduced from 2374 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+ 1870/235    0.096    0.000    0.486    0.002 _generate_schema.py:1045(match_type)
+    73185    0.092    0.000    0.098    0.000 {built-in method builtins.getattr}
+174571/174556    0.075    0.000    0.109    0.000 {built-in method builtins.isinstance}
+22700/21700    0.067    0.000    0.111    0.000 operator.py:1031(__setattr__)
+      615    0.067    0.000    0.250    0.000 inspect.py:2366(_signature_from_function)
+    20496    0.065    0.000    0.114    0.000 inspect.py:2712(__init__)
+      211    0.040    0.000    0.040    0.000 {method 'flush' of '_io.TextIOWrapper' objects}
+    82767    0.038    0.000    0.039    0.000 {method 'get' of 'dict' objects}
+      402    0.037    0.000    0.147    0.000 inspect.py:1351(getfullargspec)
+  600/200    0.035    0.000    0.910    0.005 operator.py:513(apply_defaults)
+ 8577/703    0.035    0.000    0.098    0.000 copy.py:118(deepcopy)
+      200    0.032    0.000    0.772    0.004 local.py:1087(__init__)
+    49816    0.029    0.000    0.029    0.000 {method 'append' of 'list' objects}
+       74    0.028    0.000    0.029    0.000 _compiler.py:243(_optimize_charset)
+      418    0.028    0.000    0.048    0.000 __init__.py:298(__init__)
+       41    0.027    0.001    0.600    0.015 _model_construction.py:84(__new__)
+ 1903/703    0.025    0.000    0.077    0.000 copy.py:217(_deepcopy_dict)
+    20969    0.023    0.000    0.030    0.000 enum.py:726(__call__)
+  2237/41    0.022    0.000    0.528    0.013 _generate_schema.py:1017(_generate_schema_inner)
+     2300    0.022    0.000    0.030    0.000 xcom_arg.py:119(apply_upstream_relationship)
+      625    0.022    0.000    0.040    0.000 dag.py:731(__hash__)
+3390/2317    0.020    0.000    0.036    0.000 _generate_schema.py:2684(_extract_get_pydantic_json_schema)
+      167    0.019    0.000    0.019    0.000 {built-in method marshal.loads}
+  7892/38    0.019    0.000    0.032    0.001 _schema_gather.py:96(traverse_schema)
+        1    0.019    0.019    0.019    0.019 decoder.py:343(raw_decode)
+     2308    0.018    0.000    0.034    0.000 pathlib.py:387(_parse_path)
+     1809    0.018    0.000    0.018    0.000 contextlib.py:104(__init__)
+   367/41    0.016    0.000    0.527    0.013 _generate_schema.py:756(_model_schema)
+    236/2    0.016    0.000    2.281    1.140 {built-in method builtins.exec}
+     3932    0.016    0.000    0.031    0.000 pathlib.py:357(__init__)
+     1128    0.015    0.000    0.036    0.000 {built-in method posix.stat}
+6194/6179    0.015    0.000    0.023    0.000 <frozen abc>:117(__instancecheck__)
+ 1066/205    0.015    0.000    0.477    0.002 _generate_schema.py:1167(_match_generic_type)
+2972/1628    0.015    0.000    0.037    0.000 typing.py:428(<genexpr>)
+      340    0.015    0.000    0.104    0.000 graph.py:377(create_task_metadata)
+      312    0.015    0.000    0.075    0.000 node.py:87(_set_relatives)
+     2308    0.014    0.000    0.056    0.000 pathlib.py:407(_load_parts)
+  803/238    0.014    0.000    0.507    0.002 _generate_schema.py:1278(_common_field_schema)
+12204/12202    0.014    0.000    0.014    0.000 {built-in method builtins.hash}
+      150    0.014    0.000    0.014    0.000 {built-in method _io.open}
+
+

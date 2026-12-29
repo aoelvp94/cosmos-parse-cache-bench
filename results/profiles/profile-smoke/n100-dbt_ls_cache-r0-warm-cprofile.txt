@@ -1,0 +1,120 @@
+         861314 function calls (842457 primitive calls) in 1.218 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1399 to 60 due to restriction <60>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    1.232    1.232 dagbag.py:185(__init__)
+        1    0.000    0.000    1.231    1.231 dagbag.py:442(collect_dags)
+        1    0.000    0.000    1.230    1.230 dagbag.py:273(process_file)
+        1    0.000    0.000    1.226    1.226 python_importer.py:120(import_file)
+        1    0.000    0.000    1.225    1.225 python_importer.py:198(_load_modules_from_file)
+     51/2    0.000    0.000    1.224    0.612 <frozen importlib._bootstrap_external>:989(exec_module)
+        1    0.000    0.000    1.224    1.224 python_importer.py:232(parse)
+    117/3    0.000    0.000    1.224    0.408 <frozen importlib._bootstrap>:480(_call_with_frames_removed)
+     54/2    0.001    0.000    1.224    0.612 {built-in method builtins.exec}
+        1    0.000    0.000    1.224    1.224 cosmos_bench_dag.py:1(<module>)
+        1    0.000    0.000    1.223    1.223 dag.py:19(__init__)
+        1    0.000    0.000    1.220    1.220 converter.py:324(__init__)
+    350/3    0.002    0.000    1.173    0.391 profile_once.py:51(_wrapped)
+        1    0.002    0.002    1.017    1.017 graph.py:1234(build_airflow_graph)
+      340    0.006    0.000    0.957    0.003 graph.py:675(generate_task_or_group)
+      200    0.003    0.000    0.836    0.004 graph.py:603(generate_or_convert_task)
+      200    0.003    0.000    0.833    0.004 airflow.py:28(get_airflow_task)
+  600/200    0.017    0.000    0.826    0.004 operator.py:513(apply_defaults)
+      200    0.018    0.000    0.748    0.004 local.py:1087(__init__)
+      100    0.001    0.000    0.402    0.004 local.py:1318(__init__)
+      100    0.001    0.000    0.402    0.004 base.py:470(__init__)
+      100    0.001    0.000    0.382    0.004 local.py:1342(__init__)
+      100    0.001    0.000    0.381    0.004 base.py:496(__init__)
+      200    0.014    0.000    0.353    0.002 local.py:213(__init__)
+      201    0.002    0.000    0.279    0.001 project.py:40(has_non_empty_dependencies_file)
+      212    0.001    0.000    0.249    0.001 __init__.py:1529(info)
+      212    0.001    0.000    0.248    0.001 __init__.py:1660(_log)
+      212    0.001    0.000    0.231    0.001 __init__.py:1686(handle)
+      212    0.001    0.000    0.230    0.001 __init__.py:1746(callHandlers)
+  609/605    0.011    0.000    0.230    0.000 inspect.py:2470(_signature_from_callable)
+      424    0.002    0.000    0.228    0.001 __init__.py:1011(handle)
+      605    0.054    0.000    0.215    0.000 inspect.py:2366(_signature_from_function)
+      212    0.001    0.000    0.209    0.001 __init__.py:1148(emit)
+      402    0.024    0.000    0.133    0.000 inspect.py:1351(getfullargspec)
+      203    0.000    0.000    0.133    0.001 inspect.py:3308(signature)
+      203    0.001    0.000    0.133    0.001 inspect.py:3050(from_callable)
+      212    0.001    0.000    0.116    0.001 __init__.py:1137(flush)
+      214    0.114    0.001    0.114    0.001 {method 'flush' of '_io.TextIOWrapper' objects}
+    20443    0.063    0.000    0.112    0.000 inspect.py:2712(__init__)
+        1    0.000    0.000    0.102    0.102 graph.py:817(load)
+22700/21700    0.070    0.000    0.102    0.000 operator.py:1031(__setattr__)
+        1    0.000    0.000    0.098    0.098 graph.py:910(load_via_dbt_ls)
+        1    0.000    0.000    0.097    0.097 graph.py:925(load_via_dbt_ls_cache)
+        2    0.003    0.001    0.096    0.048 versioning.py:18(_create_folder_version_hash)
+      212    0.001    0.000    0.092    0.000 __init__.py:988(format)
+      212    0.008    0.000    0.091    0.000 stdlib.py:1136(format)
+      600    0.003    0.000    0.078    0.000 operator.py:150(get_merged_defaults)
+      283    0.003    0.000    0.076    0.000 pathlib.py:663(relative_to)
+      340    0.008    0.000    0.068    0.000 graph.py:377(create_task_metadata)
+      200    0.009    0.000    0.068    0.000 operator.py:1046(__init__)
+      600    0.003    0.000    0.067    0.000 operator.py:137(_get_parent_defaults)
+     4008    0.009    0.000    0.065    0.000 pathlib.py:437(__str__)
+       18    0.000    0.000    0.064    0.004 __init__.py:1(<module>)
+ 8577/703    0.024    0.000    0.062    0.000 copy.py:118(deepcopy)
+      312    0.000    0.000    0.062    0.000 mixins.py:97(__rshift__)
+  524/312    0.001    0.000    0.061    0.000 node.py:144(set_downstream)
+      600    0.001    0.000    0.056    0.000 param.py:193(__deepcopy__)
+      312    0.006    0.000    0.055    0.000 node.py:87(_set_relatives)
+        1    0.000    0.000    0.054    0.054 converter.py:460(_add_dbt_project_hash_to_dag_docs)
+     3145    0.005    0.000    0.053    0.000 pathlib.py:551(drive)
+
+
+
+
+=== tottime top 40 ===
+
+         861314 function calls (842457 primitive calls) in 1.218 seconds
+
+   Ordered by: internal time
+   List reduced from 1399 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      214    0.114    0.001    0.114    0.001 {method 'flush' of '_io.TextIOWrapper' objects}
+22700/21700    0.070    0.000    0.102    0.000 operator.py:1031(__setattr__)
+    20443    0.063    0.000    0.112    0.000 inspect.py:2712(__init__)
+      605    0.054    0.000    0.215    0.000 inspect.py:2366(_signature_from_function)
+    48687    0.036    0.000    0.039    0.000 {built-in method builtins.getattr}
+86437/86435    0.027    0.000    0.037    0.000 {built-in method builtins.isinstance}
+      402    0.024    0.000    0.133    0.000 inspect.py:1351(getfullargspec)
+ 8577/703    0.024    0.000    0.062    0.000 copy.py:118(deepcopy)
+     5898    0.021    0.000    0.028    0.000 pathlib.py:357(__init__)
+    65019    0.021    0.000    0.022    0.000 {method 'get' of 'dict' objects}
+      200    0.018    0.000    0.748    0.004 local.py:1087(__init__)
+  600/200    0.017    0.000    0.826    0.004 operator.py:513(apply_defaults)
+    20851    0.017    0.000    0.017    0.000 enum.py:1129(__new__)
+    43945    0.017    0.000    0.017    0.000 {method 'append' of 'list' objects}
+25217/19293    0.017    0.000    0.018    0.000 {built-in method builtins.len}
+     2866    0.016    0.000    0.033    0.000 pathlib.py:387(_parse_path)
+      424    0.015    0.000    0.016    0.000 taskgroup.py:305(update_relative)
+      608    0.014    0.000    0.024    0.000 inspect.py:2998(__init__)
+      200    0.014    0.000    0.353    0.002 local.py:213(__init__)
+    10940    0.013    0.000    0.013    0.000 {built-in method builtins.hash}
+    20851    0.013    0.000    0.030    0.000 enum.py:726(__call__)
+      214    0.013    0.000    0.013    0.000 {method 'isoformat' of 'datetime.datetime' objects}
+  609/605    0.011    0.000    0.230    0.000 inspect.py:2470(_signature_from_callable)
+      424    0.011    0.000    0.015    0.000 __init__.py:383(getMessage)
+     4508    0.010    0.000    0.010    0.000 {method 'write' of '_io.StringIO' objects}
+      625    0.010    0.000    0.021    0.000 dag.py:731(__hash__)
+      214    0.009    0.000    0.033    0.000 dev.py:930(__call__)
+     4008    0.009    0.000    0.065    0.000 pathlib.py:437(__str__)
+    18538    0.009    0.000    0.009    0.000 {built-in method sys.intern}
+      200    0.009    0.000    0.068    0.000 operator.py:1046(__init__)
+      212    0.008    0.000    0.091    0.000 stdlib.py:1136(format)
+      340    0.008    0.000    0.068    0.000 graph.py:377(create_task_metadata)
+      424    0.008    0.000    0.018    0.000 __init__.py:298(__init__)
+      214    0.008    0.000    0.008    0.000 contextvars.py:82(merge_contextvars)
+    21048    0.008    0.000    0.010    0.000 inspect.py:3045(<genexpr>)
+      424    0.008    0.000    0.009    0.000 taskgroup.py:419(get_roots)
+     5898    0.007    0.000    0.035    0.000 pathlib.py:1159(__init__)
+    20443    0.007    0.000    0.007    0.000 {method 'isidentifier' of 'str' objects}
+      651    0.007    0.000    0.022    0.000 {built-in method posix.stat}
+ 1903/703    0.007    0.000    0.050    0.000 copy.py:217(_deepcopy_dict)
+
+

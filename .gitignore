@@ -4,3 +4,5 @@ work/
 __pycache__/
 *.pyc
 logs/
+# cProfile binary dumps are regenerable; keep the *-cprofile.txt summaries in results/
+results/profiles/**/*.pstats

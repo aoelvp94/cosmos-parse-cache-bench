@@ -23,6 +23,10 @@ pushed anywhere by default.
 |---|---|
 | `scripts/gen_project.py` | Deterministic synthetic dbt project (staging / intermediate / marts, sources, unique + not_null tests). |
 | `scripts/bench.py`, `scripts/parse_once.py`, `scripts/dbt_shim.sh` | Fresh-process `DagBag` harness: parse time, task count, `dbt ls` call counting, cache hit/miss, RSS. |
+| `scripts/profile_parse.py`, `scripts/profile_once.py` | Phase timers + cProfile for warm `dbt_ls_cache` / `dbt_manifest` (JSON vs rendering split). |
+| `scripts/bench_dependency_wiring.py`, `scripts/bench_wiring_full_parse.py` | Isolated Airflow `>>` microbench + full DagBag before/after wiring patch. |
+| `patches/airflow-sdk-set-relatives-identity-dag.patch` | Airflow Task SDK fix: identity check instead of `set[DAG]` in `_set_relatives`. |
+| `drafts/868-1472-benchmark-proposal.md`, `drafts/dependency-wiring-issue.md` | Draft upstream notes (not posted). |
 | `dags/cosmos_bench_dag.py` | The single `DbtDag` under test (load mode and project come from env vars). |
 | `dags/target_switch_dag.py` | Minimal `DbtDag` whose `ProfileConfig.target_name` comes from the Airflow Variable `target_switch_dbt_target`. |
 | `projects/target_switch/` | Two-model dbt project (`always_on`, plus `prod_only` enabled only when `target.name == 'prod'`). |
@@ -30,8 +34,9 @@ pushed anywhere by default.
 | `repro/repro_target_switch.py` | End-to-end DagBag repro of a `dev` → `prod` target switch on Cosmos main vs the local fix. |
 | `patches/2960-profile-target-in-dbt-ls-cache-key.patch` | Local follow-up on top of PR #3179: put `--profile` / `--target` in the cache key. |
 | `astro/` | Astro CLI (Runtime 3.3-12) project for the same DAGs. Generated dbt projects are gitignored. |
-| `results/` | Raw JSONL, median tables, repro transcripts, and command logs from the runs below. |
-| `justfile` | Setup, bench, repro, and Astro entry points. |
+| `results/` | Raw JSONL, median tables, profile dumps, repro transcripts, and command logs. |
+| `drafts/` | Draft upstream comments/proposals (not posted automatically). |
+| `justfile` | Setup, bench, profile, repro, and Astro entry points. |
 | `work/` | Generated projects, manifests, and caches (gitignored). |
 
 ## Setup
@@ -75,6 +80,89 @@ Variants (see the header of `scripts/bench.py` for the exact env):
 the parse. `warm` is the immediately following parse, caches kept, project
 untouched. Every variant/size combination is repeated `--rounds` times;
 tables report the median.
+
+## Phase profiling (where warm-parse time goes)
+
+After a warm `dbt_ls_cache` hit or a `DBT_MANIFEST` load, no `dbt ls` runs — but
+parse can still take ~13 s at 5000 models. The profiler splits that remaining
+time with monkey-patched phase timers plus `cProfile`.
+
+```bash
+just profile-smoke                          # n=100, 1 round, no cProfile
+just profile-abs                            # n=1000,5000 absolute phase seconds (no cProfile)
+just profile                                # same + cProfile dumps + hotspot probes (slower wall times)
+# or:
+.venv/bin/python scripts/profile_parse.py --sizes 1000,5000 --rounds 3 \
+    --tag phase-abs-1000-5000 --import-timeout 600 --with-orjson --no-cprofile
+```
+
+Use `--no-cprofile` (or `just profile-abs`) when you care about absolute phase
+seconds — cProfile inflates `task_construction` / `dependency_wiring`
+substantially. Keep a cProfile run for top-function attribution
+(`results/profiles/<tag>/*-cprofile.txt`).
+
+Outputs:
+
+| Path | Contents |
+|---|---|
+| `results/profile-<tag>.md` | Median phase table, isolated JSON times, JSON vs non-JSON share |
+| `results/raw-profile-<tag>.jsonl` | One JSON record per cold/warm process |
+| `results/profiles/<tag>/` | top-cumulative / top-tottime text dumps (`*.pstats` gitignored) |
+| `results/profile-hotspot-<tag>.md` | Optional local probes (`enable_dag_versioning`, pathlib vs `ObjectStoragePath`) |
+| `drafts/868-1472-benchmark-proposal.md` | Draft note + comment text for Cosmos #868 / #1472 (not posted) |
+
+### Profile findings on this VM (absolute, `--no-cprofile`)
+
+4× Xeon vCPU, ~16 GiB RAM, Python 3.12.3 / Airflow 3.3.2 / Cosmos 1.16.0 /
+dbt-core 1.12.6, synthetic dbt-duckdb, **n=3**, tag `phase-abs-1000-5000`.
+Different machine from the `summary-all.md` table above — do not mix absolute
+seconds across those runs.
+
+| models | variant | parse s (warm median) | json_load s | json % | task_construction s | dependency_wiring s |
+|---:|---|---:|---:|---:|---:|---:|
+| 1000 | dbt_ls_cache | 4.87 | 0.05 | 1.1% | 3.89 | 0.37 |
+| 1000 | dbt_manifest | 5.48 | 0.15 | 2.8% | 4.05 | 0.41 |
+| 5000 | dbt_ls_cache | 34.64 | 0.55 | 1.6% | 19.38 | 12.28 |
+| 5000 | dbt_manifest | 37.24 | 0.68 | 1.8% | 20.63 | 13.69 |
+
+Isolated JSON for the same 5000-model inputs: ~0.74 s stdlib for the ~40 MB
+manifest; ~0.18 s / ~0.08 s (stdlib / orjson) for 17003 `dbt ls` lines. A
+faster JSON parser’s upside is about that large — a few percent of warm parse.
+cProfile attributes the rest to `build_airflow_graph` (operator init /
+`apply_defaults`) and `create_airflow_task_dependencies` (Airflow
+`set_downstream`, `DAG.__hash__`, `task_ids`).
+
+### Dependency-wiring hotspot (Airflow Task SDK)
+
+`DAGNode._set_relatives` puts DAGs in a `set`, and `DAG.__hash__` includes
+`task_ids` → **O(E·N)** wiring. Local patch + benches:
+
+```bash
+just wiring-micro          # EmptyOperator chain/fan, before/after
+just wiring-full           # warm dbt_ls_cache DagBag at 1000 & 5000
+```
+
+On this VM (n=3): chain of 10000 EmptyOperators 6.95 s → 0.07 s; Cosmos warm
+parse at 5000 models `dependency_wiring` 11.64 s → 0.28 s; total warm parse
+33.66 s → 20.28 s. Task/edge SHAs unchanged. Draft Airflow issue:
+`drafts/dependency-wiring-issue.md`.
+
+Phases timed inside Cosmos (see `scripts/profile_once.py`):
+
+- `json_load` — `json.loads` / `orjson.loads` only (not file I/O)
+- `manifest_file_read` — `ObjectStoragePath.open`+read for `DBT_MANIFEST`
+- `dbt_node_parse` — `DbtNode` construction from ls lines or manifest nodes
+- `selection` — manifest select/exclude
+- `update_node_dependency` — test/downstream flags on the dbt graph
+- `task_construction` — `generate_task_or_group` / test tasks
+- `dependency_wiring` — `create_airflow_task_dependencies`
+- `project_folder_hash` / `cache_version_calc` — content hash of the dbt project
+- Cosmos' own log lines for "parse the dbt project" vs "build the Airflow DAG"
+
+`--with-orjson` installs `orjson` into `.venv` if needed and also profiles
+`DBT_MANIFEST` with `AIRFLOW__COSMOS__ENABLE_ORJSON_PARSER=True`. That setting
+only affects Cosmos' manifest loader; the ls-cache path still uses stdlib
+`json.loads` per line.
 
 ## Reproduce the issue repros
 

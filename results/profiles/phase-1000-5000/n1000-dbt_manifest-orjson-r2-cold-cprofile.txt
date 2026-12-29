@@ -1,0 +1,120 @@
+         8016241 function calls (7853006 primitive calls) in 10.745 seconds
+
+   Ordered by: cumulative time
+   List reduced from 2360 to 60 due to restriction <60>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000   10.762   10.762 dagbag.py:185(__init__)
+        1    0.000    0.000   10.762   10.762 dagbag.py:442(collect_dags)
+        1    0.000    0.000   10.760   10.760 dagbag.py:273(process_file)
+        1    0.000    0.000   10.727   10.727 python_importer.py:120(import_file)
+        1    0.000    0.000   10.727   10.727 python_importer.py:198(_load_modules_from_file)
+        1    0.000    0.000   10.723   10.723 python_importer.py:232(parse)
+    167/2    0.001    0.000   10.723    5.362 <frozen importlib._bootstrap_external>:989(exec_module)
+    368/3    0.000    0.000   10.723    3.574 <frozen importlib._bootstrap>:480(_call_with_frames_removed)
+    236/2    0.022    0.000   10.723    5.361 {built-in method builtins.exec}
+        1    0.000    0.000   10.723   10.723 cosmos_bench_dag.py:1(<module>)
+        1    0.000    0.000   10.719   10.719 dag.py:19(__init__)
+        1    0.000    0.000   10.716   10.716 converter.py:324(__init__)
+   3408/3    0.036    0.000   10.658    3.553 profile_once.py:51(_wrapped)
+        1    0.020    0.020    9.227    9.227 graph.py:1234(build_airflow_graph)
+     3400    0.054    0.000    8.577    0.003 graph.py:675(generate_task_or_group)
+     2000    0.005    0.000    7.354    0.004 graph.py:603(generate_or_convert_task)
+     2000    0.035    0.000    7.343    0.004 airflow.py:28(get_airflow_task)
+6000/2000    0.220    0.000    7.273    0.004 operator.py:513(apply_defaults)
+     2000    0.230    0.000    6.353    0.003 local.py:1087(__init__)
+     1000    0.007    0.000    3.630    0.004 local.py:1318(__init__)
+     1000    0.017    0.000    3.624    0.004 base.py:470(__init__)
+     1000    0.008    0.000    3.138    0.003 local.py:1342(__init__)
+     1000    0.012    0.000    3.127    0.003 base.py:496(__init__)
+6033/6016    0.095    0.000    2.512    0.000 inspect.py:2470(_signature_from_callable)
+     6015    0.569    0.000    2.367    0.000 inspect.py:2366(_signature_from_function)
+     2000    0.072    0.000    1.984    0.001 local.py:213(__init__)
+     2014    0.004    0.000    1.597    0.001 inspect.py:3308(signature)
+     2014    0.005    0.000    1.593    0.001 inspect.py:3050(from_callable)
+     2001    0.030    0.000    1.449    0.001 project.py:40(has_non_empty_dependencies_file)
+   204096    0.927    0.000    1.331    0.000 inspect.py:2712(__init__)
+     4002    0.266    0.000    1.325    0.000 inspect.py:1351(getfullargspec)
+     2009    0.010    0.000    1.100    0.001 __init__.py:1529(info)
+        1    0.012    0.012    1.098    1.098 graph.py:817(load)
+     2009    0.008    0.000    1.089    0.001 __init__.py:1660(_log)
+        1    0.000    0.000    1.068    1.068 graph.py:1459(load_from_dbt_manifest)
+     2009    0.006    0.000    0.924    0.000 __init__.py:1686(handle)
+     2009    0.013    0.000    0.916    0.000 __init__.py:1746(callHandlers)
+227000/217000    0.550    0.000    0.916    0.000 operator.py:1031(__setattr__)
+     4018    0.015    0.000    0.903    0.000 __init__.py:1011(handle)
+       36    0.001    0.000    0.864    0.024 __init__.py:1(<module>)
+        1    0.020    0.020    0.862    0.862 profile_once.py:117(_load_manifest_from_file)
+     6000    0.029    0.000    0.857    0.000 operator.py:150(get_merged_defaults)
+     3130    0.004    0.000    0.815    0.000 mixins.py:97(__rshift__)
+5260/3130    0.009    0.000    0.811    0.000 node.py:144(set_downstream)
+     2009    0.009    0.000    0.795    0.000 __init__.py:1148(emit)
+2193/2014    0.005    0.000    0.783    0.000 <frozen importlib._bootstrap>:1349(_find_and_load)
+     2000    0.111    0.000    0.773    0.000 operator.py:1046(__init__)
+    183/7    0.001    0.000    0.772    0.110 <frozen importlib._bootstrap>:1304(_find_and_load_unlocked)
+    166/9    0.001    0.000    0.771    0.086 <frozen importlib._bootstrap>:911(_load_unlocked)
+        2    0.000    0.000    0.768    0.384 path.py:55(wrapper)
+        1    0.000    0.000    0.753    0.753 lineage.py:340(get_hook_lineage_collector)
+        1    0.000    0.000    0.751    0.751 plugins_manager.py:137(get_hook_lineage_readers_plugins)
+        1    0.000    0.000    0.751    0.751 plugins_manager.py:69(_get_plugins)
+        1    0.000    0.000    0.751    0.751 plugins_manager.py:187(_load_entrypoint_plugins)
+     34/9    0.000    0.000    0.745    0.083 {built-in method builtins.__import__}
+        1    0.000    0.000    0.744    0.744 __init__.py:199(load)
+     77/2    0.000    0.000    0.744    0.372 {built-in method _functools.reduce}
+      2/1    0.000    0.000    0.744    0.744 __init__.py:15(__getattr__)
+        1    0.000    0.000    0.744    0.744 airflow3.py:1(<module>)
+     3130    0.081    0.000    0.741    0.000 node.py:87(_set_relatives)
+
+
+
+
+=== tottime top 40 ===
+
+         8016241 function calls (7853006 primitive calls) in 10.745 seconds
+
+   Ordered by: internal time
+   List reduced from 2360 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+   204096    0.927    0.000    1.331    0.000 inspect.py:2712(__init__)
+     6015    0.569    0.000    2.367    0.000 inspect.py:2366(_signature_from_function)
+227000/217000    0.550    0.000    0.916    0.000 operator.py:1031(__setattr__)
+   507160    0.402    0.000    0.620    0.000 {built-in method builtins.getattr}
+85077/7003    0.279    0.000    0.667    0.000 copy.py:118(deepcopy)
+     4002    0.266    0.000    1.325    0.000 inspect.py:1351(getfullargspec)
+845445/845430    0.262    0.000    0.350    0.000 {built-in method builtins.isinstance}
+   654025    0.241    0.000    0.248    0.000 {method 'get' of 'dict' objects}
+     2000    0.230    0.000    6.353    0.003 local.py:1087(__init__)
+6000/2000    0.220    0.000    7.273    0.004 operator.py:513(apply_defaults)
+    12522    0.214    0.000    0.214    0.000 dag.py:803(task_ids)
+     2011    0.166    0.000    0.166    0.000 {method 'flush' of '_io.TextIOWrapper' objects}
+110628/110626    0.153    0.000    0.153    0.000 {built-in method builtins.hash}
+     6261    0.153    0.000    0.569    0.000 dag.py:731(__hash__)
+     6025    0.142    0.000    0.259    0.000 inspect.py:2998(__init__)
+   208169    0.142    0.000    0.213    0.000 enum.py:726(__call__)
+   413384    0.141    0.000    0.141    0.000 {method 'append' of 'list' objects}
+    21388    0.134    0.000    0.277    0.000 pathlib.py:387(_parse_path)
+     2000    0.111    0.000    0.773    0.000 operator.py:1046(__init__)
+6033/6016    0.095    0.000    2.512    0.000 inspect.py:2470(_signature_from_callable)
+   204113    0.095    0.000    0.095    0.000 {method 'isidentifier' of 'str' objects}
+    33816    0.093    0.000    0.142    0.000 pathlib.py:357(__init__)
+   210107    0.087    0.000    0.116    0.000 inspect.py:3045(<genexpr>)
+     4018    0.085    0.000    0.179    0.000 __init__.py:298(__init__)
+    21388    0.084    0.000    0.440    0.000 pathlib.py:407(_load_parts)
+     3130    0.081    0.000    0.741    0.000 node.py:87(_set_relatives)
+     3400    0.080    0.000    0.578    0.000 graph.py:377(create_task_metadata)
+     2009    0.080    0.000    0.600    0.000 stdlib.py:1136(format)
+    27524    0.077    0.000    0.601    0.000 pathlib.py:437(__str__)
+        1    0.075    0.075    0.075    0.075 {orjson.loads}
+   138417    0.073    0.000    0.073    0.000 {built-in method sys.intern}
+     2000    0.072    0.000    1.984    0.001 local.py:213(__init__)
+   208169    0.071    0.000    0.071    0.000 enum.py:1129(__new__)
+19003/7003    0.067    0.000    0.531    0.000 copy.py:217(_deepcopy_dict)
+ 1870/235    0.060    0.000    0.334    0.001 _generate_schema.py:1045(match_type)
+     4727    0.059    0.000    0.224    0.000 {built-in method posix.stat}
+     3400    0.054    0.000    8.577    0.003 graph.py:675(generate_task_or_group)
+     2011    0.054    0.000    0.202    0.000 dev.py:930(__call__)
+   204107    0.052    0.000    0.052    0.000 {method '__contains__' of 'frozenset' objects}
+    10525    0.048    0.000    0.073    0.000 <frozen posixpath>:71(join)
+
+

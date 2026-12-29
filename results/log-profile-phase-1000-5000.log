@@ -1,0 +1,130 @@
+[n=1000] shape={'models': 1000, 'staging': 400, 'intermediate': 350, 'marts': 250, 'sources': 400, 'tests': 2000, 'ref_edges': 2130} dbt_parse_s=27.47
+  dbt_ls_cache        r0 cold: parse=41.93s json=0.100 nodes=0.199 tasks=8.572 wire=0.619 hash=0.651 cache=miss rss=193.1MB
+  dbt_ls_cache        r0 warm: parse=12.01s json=0.121 nodes=0.230 tasks=10.177 wire=0.585 hash=0.682 cache=hit rss=195.0MB
+  dbt_ls_cache        r1 cold: parse=40.00s json=0.132 nodes=0.279 tasks=9.126 wire=0.583 hash=0.871 cache=miss rss=192.9MB
+  dbt_ls_cache        r1 warm: parse=10.68s json=0.092 nodes=0.190 tasks=8.714 wire=0.636 hash=0.749 cache=hit rss=194.8MB
+  dbt_ls_cache        r2 cold: parse=42.82s json=0.130 nodes=0.273 tasks=10.191 wire=0.644 hash=0.688 cache=miss rss=192.8MB
+  dbt_ls_cache        r2 warm: parse=10.19s json=0.094 nodes=0.197 tasks=8.491 wire=0.533 hash=0.677 cache=hit rss=194.7MB
+  dbt_manifest        r0 cold: parse=10.02s json=0.142 nodes=0.319 tasks=7.423 wire=0.616 hash=0.392 cache=n/a rss=193.2MB
+  dbt_manifest        r0 warm: parse=16.44s json=0.200 nodes=0.486 tasks=13.056 wire=0.603 hash=0.573 cache=n/a rss=192.9MB
+  dbt_manifest        r1 cold: parse=11.23s json=0.127 nodes=0.275 tasks=8.969 wire=0.579 hash=0.330 cache=n/a rss=193.1MB
+  dbt_manifest        r1 warm: parse=9.51s json=0.134 nodes=0.220 tasks=7.369 wire=0.562 hash=0.346 cache=n/a rss=193.1MB
+  dbt_manifest        r2 cold: parse=11.88s json=0.131 nodes=0.213 tasks=9.842 wire=0.543 hash=0.325 cache=n/a rss=192.8MB
+  dbt_manifest        r2 warm: parse=11.53s json=0.218 nodes=0.344 tasks=7.783 wire=0.679 hash=0.459 cache=n/a rss=192.8MB
+  dbt_manifest-orjson r0 cold: parse=10.23s json=0.129 nodes=0.220 tasks=7.924 wire=0.594 hash=0.331 cache=n/a rss=193.3MB
+  dbt_manifest-orjson r0 warm: parse=10.19s json=0.118 nodes=0.216 tasks=8.065 wire=0.620 hash=0.319 cache=n/a rss=193.3MB
+  dbt_manifest-orjson r1 cold: parse=9.67s json=0.132 nodes=0.230 tasks=7.549 wire=0.553 hash=0.324 cache=n/a rss=193.1MB
+  dbt_manifest-orjson r1 warm: parse=13.41s json=0.112 nodes=0.235 tasks=10.252 wire=1.343 hash=0.447 cache=n/a rss=193.0MB
+  dbt_manifest-orjson r2 cold: parse=10.76s json=0.094 nodes=0.205 tasks=8.606 wire=0.577 hash=0.333 cache=n/a rss=193.5MB
+  dbt_manifest-orjson r2 warm: parse=9.43s json=0.109 nodes=0.203 tasks=7.381 wire=0.568 hash=0.327 cache=n/a rss=193.0MB
+[n=5000] shape={'models': 5000, 'staging': 2000, 'intermediate': 1750, 'marts': 1250, 'sources': 2000, 'tests': 10000, 'ref_edges': 10628} dbt_parse_s=98.78
+  dbt_ls_cache        r0 cold: parse=179.50s json=1.000 nodes=0.932 tasks=43.066 wire=12.983 hash=3.456 cache=miss rss=435.1MB
+  dbt_ls_cache        r0 warm: parse=64.55s json=1.106 nodes=1.173 tasks=43.047 wire=14.305 hash=3.937 cache=hit rss=438.4MB
+  dbt_ls_cache        r1 cold: parse=182.76s json=1.184 nodes=1.109 tasks=39.662 wire=12.413 hash=3.255 cache=miss rss=434.9MB
+  dbt_ls_cache        r1 warm: parse=59.42s json=1.221 nodes=1.063 tasks=40.827 wire=12.273 hash=3.128 cache=hit rss=438.5MB
+  dbt_ls_cache        r2 cold: parse=177.16s json=1.264 nodes=1.170 tasks=39.590 wire=12.689 hash=3.817 cache=miss rss=435.0MB
+  dbt_ls_cache        r2 warm: parse=62.63s json=1.120 nodes=1.050 tasks=42.258 wire=13.636 hash=3.747 cache=hit rss=438.4MB
+  dbt_manifest        r0 cold: parse=70.03s json=0.601 nodes=1.608 tasks=49.312 wire=15.458 hash=1.477 cache=n/a rss=434.9MB
+  dbt_manifest        r0 warm: parse=68.14s json=0.661 nodes=1.691 tasks=45.217 wire=17.233 hash=1.701 cache=n/a rss=435.1MB
+  dbt_manifest        r1 cold: parse=63.53s json=0.621 nodes=1.671 tasks=42.383 wire=15.490 hash=1.623 cache=n/a rss=435.2MB
+  dbt_manifest        r1 warm: parse=66.79s json=0.645 nodes=1.766 tasks=44.052 wire=16.599 hash=1.583 cache=n/a rss=434.9MB
+  dbt_manifest        r2 cold: parse=63.56s json=0.613 nodes=1.717 tasks=43.456 wire=14.438 hash=1.686 cache=n/a rss=435.5MB
+  dbt_manifest        r2 warm: parse=61.49s json=0.615 nodes=1.667 tasks=42.063 wire=14.097 hash=1.558 cache=n/a rss=434.9MB
+  dbt_manifest-orjson r0 cold: parse=66.07s json=0.486 nodes=1.585 tasks=47.366 wire=13.498 hash=1.662 cache=n/a rss=434.9MB
+  dbt_manifest-orjson r0 warm: parse=61.17s json=0.539 nodes=1.584 tasks=43.149 wire=12.647 hash=1.717 cache=n/a rss=435.0MB
+  dbt_manifest-orjson r1 cold: parse=60.34s json=0.392 nodes=1.411 tasks=42.060 wire=13.360 hash=1.661 cache=n/a rss=435.1MB
+  dbt_manifest-orjson r1 warm: parse=64.57s json=0.452 nodes=1.725 tasks=44.677 wire=14.704 hash=1.601 cache=n/a rss=435.3MB
+  dbt_manifest-orjson r2 cold: parse=61.82s json=0.590 nodes=1.845 tasks=41.190 wire=14.847 hash=1.567 cache=n/a rss=435.3MB
+  dbt_manifest-orjson r2 warm: parse=65.24s json=0.702 nodes=1.791 tasks=45.759 wire=13.326 hash=1.782 cache=n/a rss=435.0MB
+# Parse-phase profile (`phase-1000-5000`)
+
+One machine, synthetic dbt-duckdb projects. Numbers are **medians** over the listed rounds.
+Do not treat them as a multi-machine or CI baseline.
+
+## Versions
+
+- Python 3.12.3
+- Airflow 3.3.2
+- Cosmos 1.16.0
+- dbt-core 1.12.6
+- orjson installed: yes
+- platform: `Linux-6.12.120+-x86_64-with-glibc2.39`
+
+## Phase breakdown (warm parse)
+
+| models | variant | orjson | parse s | json_load s | manifest_file_read s | dbt_node_parse s | selection s | update_node_dependency s | task_construction s | dependency_wiring s | project_folder_hash s | cache_version_calc s | build_airflow_graph s | converter (parse+build) s | dagbag−converter s | tasks | cache | rounds |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|
+| 1000 | dbt_ls_cache | false | 10.683 | 0.094 | 0.000 | 0.197 | 0.000 | 0.018 | 8.714 | 0.585 | 0.682 | 0.386 | 9.403 | 10.620 | 0.062 | 2000 | hit | 3 |
+| 1000 | dbt_manifest | false | 11.534 | 0.200 | 1.255 | 0.344 | 0.000 | 0.018 | 7.783 | 0.603 | 0.459 | 0.000 | 8.515 | 11.480 | 0.055 | 2000 | n/a | 3 |
+| 1000 | dbt_manifest | true | 10.189 | 0.112 | 0.643 | 0.216 | 0.000 | 0.018 | 8.065 | 0.620 | 0.327 | 0.000 | 8.730 | 10.120 | 0.069 | 2000 | n/a | 3 |
+| 5000 | dbt_ls_cache | false | 62.626 | 1.120 | 0.000 | 1.063 | 0.000 | 0.103 | 42.258 | 13.636 | 3.747 | 1.813 | 56.133 | 62.390 | 0.238 | 10000 | hit | 3 |
+| 5000 | dbt_manifest | false | 66.791 | 0.645 | 0.762 | 1.691 | 0.000 | 0.100 | 44.052 | 16.599 | 1.583 | 0.000 | 60.924 | 66.560 | 0.211 | 10000 | n/a | 3 |
+| 5000 | dbt_manifest | true | 64.566 | 0.539 | 0.722 | 1.725 | 0.000 | 0.108 | 44.677 | 13.326 | 1.717 | 0.000 | 59.387 | 64.340 | 0.226 | 10000 | n/a | 3 |
+
+## Isolated JSON parse (same inputs, outside DagBag)
+
+| models | variant | orjson setting | manifest bytes | manifest std json s | manifest orjson s | ls lines | ls std json s | ls orjson s | rounds |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 1000 | dbt_ls_cache | false | 8576631 | 0.1395 | 0.1319 | 3403 | 0.0461 | 0.0155 | 3 |
+| 1000 | dbt_manifest | false | 8576631 | 0.1363 | 0.1109 | 3403 | 0.0341 | 0.0153 | 3 |
+| 1000 | dbt_manifest | true | 8576631 | 0.1432 | 0.1185 | 3403 | 0.0337 | 0.0163 | 3 |
+| 5000 | dbt_ls_cache | false | 40381864 | 0.6931 | 0.6883 | 17003 | 0.1729 | 0.0791 | 3 |
+| 5000 | dbt_manifest | false | 40381864 | 0.7581 | 0.6173 | 17003 | 0.1961 | 0.0855 | 3 |
+| 5000 | dbt_manifest | true | 40381864 | 0.9076 | 0.6227 | 17003 | 0.1896 | 0.0968 | 3 |
+
+## Share of warm parse time (median)
+
+JSON share uses the instrumented `json_load` phase inside Cosmos (true `json.loads` / `orjson.loads` only — not file I/O). For `DBT_MANIFEST`, `manifest_file_read` is separate (Airflow `ObjectStoragePath.open`). Rendering share is everything else in `parse_s`.
+
+| models | variant | orjson | parse s | json_load s | json % of parse | non-JSON s | non-JSON % |
+|---:|---|---|---:|---:|---:|---:|---:|
+| 1000 | dbt_ls_cache | false | 10.683 | 0.094 | 0.9% | 10.589 | 99.1% |
+| 1000 | dbt_manifest | false | 11.534 | 0.200 | 1.7% | 11.334 | 98.3% |
+| 1000 | dbt_manifest | true | 10.189 | 0.112 | 1.1% | 10.077 | 98.9% |
+| 5000 | dbt_ls_cache | false | 62.626 | 1.120 | 1.8% | 61.506 | 98.2% |
+| 5000 | dbt_manifest | false | 66.791 | 0.645 | 1.0% | 66.145 | 99.0% |
+| 5000 | dbt_manifest | true | 64.566 | 0.539 | 0.8% | 64.027 | 99.2% |
+
+## Artifacts
+
+- Raw JSONL: `results/raw-profile-phase-1000-5000.jsonl`
+- cProfile dumps: `results/profiles/phase-1000-5000/`
+
+Generated at 2026-12-29T19:24:14.040456+00:00.
+
+  hotspot dag_versioning=True cold parse=180.302s hash=3.739152 tasks=41.477003
+  hotspot dag_versioning=True warm parse=65.554s hash=3.368266 tasks=44.648696
+  hotspot dag_versioning=False cold parse=183.663s hash=2.111105 tasks=42.732182
+  hotspot dag_versioning=False warm parse=67.987s hash=1.686533 tasks=45.830331
+  hotspot manifest_open=ObjectStoragePath cold parse=61.738s read=0.711705 json=0.84154
+  hotspot manifest_open=ObjectStoragePath warm parse=66.155s read=1.017803 json=0.888589
+  hotspot manifest_open=pathlib.Path cold parse=64.165s read=0.080974 json=0.62876
+  hotspot manifest_open=pathlib.Path warm parse=68.053s read=0.083603 json=0.688981
+# Hotspot experiments at n=5000 (`phase-1000-5000`)
+
+Local only. Measured on this machine with the same synthetic project. These are not proposed upstream patches — just before/after probes.
+
+dbt_parse_s (manifest build, out of band): 96.75; shape={'models': 5000, 'staging': 2000, 'intermediate': 1750, 'marts': 1250, 'sources': 2000, 'tests': 10000, 'ref_edges': 10628}
+
+## A. `[cosmos] enable_dag_versioning` on vs off (`dbt_ls_cache`)
+
+Folder hashing still runs for the dbt ls cache version check; this flag only skips appending the project hash to `dag.doc_md`.
+
+| enable_dag_versioning | phase | parse s | project_folder_hash s | task_construction s | json_load s | cache |
+|---|---|---:|---:|---:|---:|---|
+| True | cold | 180.302 | 3.739 | 41.477 | 1.376 | miss |
+| True | warm | 65.554 | 3.368 | 44.649 | 1.165 | hit |
+| False | cold | 183.663 | 2.111 | 42.732 | 1.452 | miss |
+| False | warm | 67.987 | 1.687 | 45.830 | 1.458 | hit |
+
+## B. Local manifest open: Airflow `ObjectStoragePath` vs `pathlib.Path`
+
+Cosmos always wraps `manifest_path` as `ObjectStoragePath`. This probe patches `DbtGraph._load_manifest_from_file` in the child process (via `BENCH_MANIFEST_PATHLIB=1`) to read with `pathlib.Path` instead. Same DAG otherwise.
+
+| manifest open | phase | parse s | manifest_file_read s | json_load s | task_construction s |
+|---|---|---:|---:|---:|---:|
+| ObjectStoragePath | cold | 61.738 | 0.712 | 0.842 | 41.157 |
+| ObjectStoragePath | warm | 66.155 | 1.018 | 0.889 | 43.479 |
+| pathlib.Path | cold | 64.165 | 0.081 | 0.629 | 43.278 |
+| pathlib.Path | warm | 68.053 | 0.084 | 0.689 | 45.971 |
+

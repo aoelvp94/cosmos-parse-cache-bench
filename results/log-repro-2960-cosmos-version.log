@@ -1,0 +1,15 @@
+| scenario | step | cosmos version | cache | dbt ls | tasks | tasks sha | hashed key args |
+|---|---|---|---|---:|---:|---|---|
+| A | 1 cold (main) | `1.16.0` | **miss** | 1 | 72 | `40e33664a1ae` | `88f09ee63edd34344108412d0f05f7d3` |
+| A | 2 warm, same install | `1.16.0` | **hit** | 0 | 72 | `40e33664a1ae` | `88f09ee63edd34344108412d0f05f7d3` |
+| B | 1 cold write (main) | `1.16.0` | **miss** | 1 | 72 | `40e33664a1ae` | `88f09ee63edd34344108412d0f05f7d3` |
+| B | 2 read after __version__ bump only | `1.16.0+repro` | **hit** | 0 | 72 | `40e33664a1ae` | `88f09ee63edd34344108412d0f05f7d3` |
+| C | 1 cold write (main) | `1.16.0` | **miss** | 1 | 72 | `40e33664a1ae` | `88f09ee63edd34344108412d0f05f7d3` |
+| C | 2 hit + parse drops stg_ models | `1.16.0+repro` | **hit** | 0 | 48 | `3029d8db7404` | `88f09ee63edd34344108412d0f05f7d3` |
+| D | 1 cold write (patched, 1.16.0) | `1.16.0` | **miss** | 1 | 72 | `40e33664a1ae` | `bc525163f11a1f47baf6231c6c2f1c20` |
+| D | 2 warm, same version | `1.16.0` | **hit** | 0 | 72 | `40e33664a1ae` | `bc525163f11a1f47baf6231c6c2f1c20` |
+| D | 3 read after __version__ bump (patched) | `1.16.0+repro` | **miss** | 1 | 72 | `40e33664a1ae` | `24d836b410f26628b899aed757d5e56b` |
+
+gap_in_source=True patch_adds_version=True
+A=True B_gap=True same_hash=True C=True D=True unit=True
+wrote /agent/repos/cosmos-parse-cache-bench/results/repro-2960-cosmos-version.md

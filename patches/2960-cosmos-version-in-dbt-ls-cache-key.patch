@@ -1,0 +1,22 @@
+--- a/cosmos/dbt/graph.py
++++ b/cosmos/dbt/graph.py
+@@ -36,7 +36,7 @@
+             pass
+ 
+ import cosmos.dbt.runner as dbt_runner
+-from cosmos import cache, settings
++from cosmos import __version__, cache, settings
+ from cosmos.cache import (
+     _configure_remote_cache_dir,
+     _copy_cached_package_lockfile_to_project,
+@@ -640,6 +640,9 @@
+         executed and the new value will be stored.
+         """
+         # if dbt deps, we can consider the md5 of the packages or deps file
+         cache_args = [*self.dbt_ls_output_args, *self.dbt_ls_args]
++        # Fold the Cosmos package version into the key so an upgrade that changes how
++        # Cosmos interprets `dbt ls` JSON (without changing the hashed flags) refreshes once.
++        cache_args.append(f"cosmos=={__version__}")
+         env_vars = self.env_vars
+         if env_vars:
+             envvars_str = json.dumps(env_vars, sort_keys=True)
